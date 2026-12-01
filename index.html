@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1419">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>حلّها صح مع مريم | التقييمات</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  
+  <!-- Top App Bar (Material Style) -->
+  <header class="app-bar">
+    <div class="app-bar-content">
+      <a class="brand" href="#" id="brandHome">
+        <div class="brand-icon">ب</div>
+        <div class="brand-text">
+          <strong>حلّها صح <span class="accent">مع مريم</span></strong>
+          <small>تقييمات تانية بكالوريا</small>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Home Page -->
+    <section id="homePage" class="page active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <h1 class="main-title">حلّها صح <span class="accent-text">مع مريم</span></h1>
+          <p class="subtitle">تقييمات تانية بكالوريا</p>
+          <button class="btn-primary ripple" id="startBtn">
+            <span>ابدأ الآن</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-orbit orbit-1"></div>
+          <div class="visual-orbit orbit-2"></div>
+          <div class="book-card">
+            <div class="book-spine"></div>
+            <div class="book-lines"></div>
+            <div class="book-seal">ب</div>
+          </div>
+          <div class="float-stat stat-1">
+            <div class="stat-icon">✦</div>
+            <div><b>12</b><small>تقييم لكل مادة</small></div>
+          </div>
+          <div class="float-stat stat-2">
+            <div class="stat-icon">✓</div>
+            <div><b>4 مواد</b><small>محتوى منظم</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects Page -->
+    <section id="subjectsPage" class="page">
+      <button class="back-btn ripple" data-back="homePage">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        الرئيسية
+      </button>
+      <div class="page-header">
+        <span class="eyebrow">الخطوة الأولى</span>
+        <h1>اختر <span class="accent-text">المادة</span></h1>
+        <p>حدد المادة التي تريد مراجعة تقييماتها.</p>
+      </div>
+      <div class="subject-grid" id="subjectSubjects"></div>
+    </section>
+
+    <!-- Evaluations Page -->
+    <section id="evaluationsPage" class="page">
+      <button class="back-btn ripple" data-back="subjectsPage">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        المواد
+      </button>
+      <div class="page-header">
+        <span class="eyebrow">مكتبة المادة</span>
+        <h1 id="selectedSubjectTitle">التقييمات</h1>
+        <p>اختر رقم التقييم لفتح ملف الحل بصيغة PDF.</p>
+      </div>
+
+      <div class="subject-banner" id="subjectBanner">
+        <div class="banner-icon" id="summaryIcon">📘</div>
+        <div class="banner-info">
+          <b id="summaryName">المادة</b>
+          <small id="summaryCount">تقييمات متاحة</small>
+        </div>
+        <div class="banner-range" id="bannerRange">01 — 12</div>
+      </div>
+
+      <div class="evaluation-grid" id="evaluationGrid"></div>
+    </section>
+  </main>
+
+  <!-- Decorative Animated Bottom Elements -->
+  <div class="bottom-decor" aria-hidden="true">
+    <div class="decor-orb orb-1"></div>
+    <div class="decor-orb orb-2"></div>
+    <div class="decor-orb orb-3"></div>
+    <div class="decor-ring ring-1"></div>
+    <div class="decor-ring ring-2"></div>
+    <div class="decor-particle p1"></div>
+    <div class="decor-particle p2"></div>
+    <div class="decor-particle p3"></div>
+    <div class="decor-particle p4"></div>
+    <div class="decor-line"></div>
+  </div>
+
+  <footer class="app-footer">
+    <span>حلّها صح <b>مع مريم</b></span>
+    <span>صُمم لمساعدتك على التفوق</span>
+  </footer>
+
+  <!-- PDF Viewer Overlay (Material Dialog Style) -->
+  <div class="pdf-overlay" id="pdfOverlay" aria-hidden="true">
+    <div class="pdf-dialog">
+      <div class="pdf-header">
+        <div class="pdf-info">
+          <div class="pdf-badge">PDF</div>
+          <div>
+            <b id="pdfTitle">التقييم</b>
+            <small id="pdfSubtitle">ملف الحل</small>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a id="openPdf" class="btn-text" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+          <button class="btn-icon close-btn ripple" id="closePdf" aria-label="إغلاق">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrapper">
+        <iframe id="pdfFrame" title="ملف التقييم PDF"></iframe>
+        <div class="pdf-watermark">حلّها صح مع مريم</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- Watermark -->
+  <div class="watermark" aria-hidden="true">حلّها صح مع مريم</div>
+
+</body>
+</html>
